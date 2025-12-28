@@ -1,0 +1,14 @@
+[project]
+name = "tinker-api"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "datasets>=4.4.2",
+    "dotenv>=0.9.9",
+    "huggingface-hub>=0.36.0",
+    "numpy>=2.4.0",
+    "python-dotenv>=1.2.1",
+    "robyn>=0.72.2",
+    "tinker>=0.7.0",
+]

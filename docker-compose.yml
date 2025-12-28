@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    command: python -m app.api.main
+    ports:
+      - "8080:8080"
+    environment:
+      - TINKER_API_KEY=${TINKER_API_KEY:-}
+      - HF_API_KEY=${HF_API_KEY:-}
+      - API_KEY=${API_KEY:-}
+      - DB_PATH=/data/tinker_jobs.db
+      - DATA_DIR=/data/datasets
+      - PORT=8080
+    volumes:
+      - tinker_data:/data
+    depends_on:
+      - worker
+
+  worker:
+    build: .
+    command: python -m app.worker.main
+    environment:
+      - TINKER_API_KEY=${TINKER_API_KEY:-}
+      - DB_PATH=/data/tinker_jobs.db
+      - DATA_DIR=/data/datasets
+    volumes:
+      - tinker_data:/data
+
+volumes:
+  tinker_data:
